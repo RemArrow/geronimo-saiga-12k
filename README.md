@@ -224,3 +224,7 @@ A stock AK-74M shares the Saiga's receiver. 0.2.1 could take a saved AK-74M slot
 ## Shading fix (0.2.3)
 
 GML builds the plugin's textures at runtime, and the engine always samples those as sRGB. That's right for colour maps, but the normal and ORM maps are linear data. Read as sRGB, normals tilted (up to about 50 degrees on a flat map) and roughness came out far too low (0.55 read as 0.26), so surfaces looked glossy, washed out and wrongly lit. The build now packs a staged copy of `Assets\` with every `*_Normal.png` and `*_ORM.png` sRGB-encoded (`tools\srgb`), so the shader reads back the intended values. `Assets\` itself stays linear.
+
+## License
+
+The code in this repository is under the [MIT License](LICENSE). The 3D models, textures and other third-party art are not covered, including the copies inside release builds. They belong to their owners and stay under their own terms: see [CREDITS.txt](CREDITS.txt).
